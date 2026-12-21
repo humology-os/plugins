@@ -1,0 +1,13 @@
+{
+  "name": "humology",
+  "owner": { "name": "Humology", "url": "https://humology.co" },
+  "description": "The HumologyOS plugin: book and follow Humology ad campaigns with your AI agent.",
+  "plugins": [
+    {
+      "name": "humologyos",
+      "source": "./plugins/humologyos",
+      "description": "Work in HumologyOS with your AI agent: read Humology Intelligence, send a campaign brief, follow a campaign and change it.",
+      "category": "productivity"
+    }
+  ]
+}

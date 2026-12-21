@@ -1,0 +1,51 @@
+---
+name: question-presentation
+description: Show the questions and the problems that the Humology team sent about a HumologyOS campaign or request, and send the user's answers. If a campaign or a request shows needs_info or needs_changes, use this skill. Use it also after an email about a question from the team.
+---
+This topic uses: `answer_question` (`answer`), `cancel_campaign`, `create_brief`, `create_campaign`, `get_campaign`.
+
+
+# Show the team's questions and answer them
+
+## Find them
+
+Call `get_campaign`. The campaign lists its own `questions`, and each request in `requests` lists its own questions. A question is open while its `answer` and its `endedAt` are null. Each has a `qst_` ID and a kind:
+
+- `question`: the team needs to know something. The campaign or the request shows `needs_info`.
+- `problem`: the team reports what in the brief is not possible or has a problem. The campaign shows `needs_changes`. The team does not say what to change.
+
+## Show each open one
+
+Show the kind and the team's text, word for word, as a quote. Also show the step that asks (`stepKind`), the time of the ask and the brief version. Show open questions and problems first, before the rest of the campaign.
+
+## Answer a question
+
+1. Ask the user for the answer. Never answer for the user, and never invent a fact.
+2. Show the answer before you send it.
+3. Call `answer_question` with the campaign ID (also for a question on a request), the `qst_` ID, the answer in words and an idempotency key.
+
+The campaign or the request goes back to the status that it had before the question.
+
+## Act on a problem
+
+Show the problem, then let the user pick one way:
+
+- Answer it in words with `answer_question`, for example to explain or to disagree.
+- Send a revised brief with `create_brief`, with the whole brief (the brief skill). The new brief version closes the problem.
+- Cancel the campaign with `cancel_campaign`, with the reason. It cannot be undone. Cancel only to stop the campaign, never to change the brief.
+
+You can suggest a fix from Intelligence, but do not say that the team will accept it.
+
+## Closed questions
+
+An answer closes a question. Show the `answer`. A question can also close with no answer, with `endedAt` set. Three things close it this way: a revised brief, the end or the cancel of the campaign, and a validation without the answer. If the user asks for the history, show the closed questions.
+
+## Reaching the Humology team
+
+- No campaign yet: send a brief with `create_campaign` (the brief skill).
+- A campaign exists: `teamChannel` in the result of `get_campaign` names the one tool that sends your words to the team now, or none. Use only that tool.
+- The team asked you something: answer each item of `openQuestions` with its `answerWith` tool, which is `answer_question`.
+- `nextActions` lists every action that you can take now. It is not a channel for your words to the team.
+- The data is not in HumologyOS: say so, and suggest no question.
+
+Never end an answer with "Ask the Humology team ..." unless one of these tools can send it now.

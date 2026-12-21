@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "humologyos": {
+      "type": "http",
+      "url": "https://mcp.humology.co/mcp"
+    }
+  }
+}

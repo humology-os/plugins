@@ -1,0 +1,10 @@
+{
+  "name": "humologyos",
+  "displayName": "HumologyOS",
+  "version": "1.0.0",
+  "description": "Work in HumologyOS with your AI agent: read Humology Intelligence, send a campaign brief, follow a campaign and change it.",
+  "author": {
+    "name": "Humology",
+    "url": "https://humology.co"
+  }
+}
