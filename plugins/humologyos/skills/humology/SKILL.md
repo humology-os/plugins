@@ -23,7 +23,7 @@ Each topic starts with the line "This topic uses:", then the HumologyOS tools of
 
 ## When your copy of this skill is old
 
-Skill digest: `ef53d87e1bacef4a`
+Skill digest: `8b6f419b2068a604`
 
 Call `whoami` once at the start of a session. If its `skillDigest` differs from the digest above, your copy of this skill is older than HumologyOS. Then read each topic with `get_guide` and follow what it returns, not your copy. Tell the user once that the HumologyOS plugin is out of date, and give the steps of the topic `update-and-refresh`. Do not stop the task.
 
@@ -33,7 +33,7 @@ Read one topic for each task. When a task moves to the next stage, for example f
 
 - `intelligence`: [references/intelligence.md](references/intelligence.md). Read audience segments, reach rows, CPM ranges and benchmarks as inputs for the user's own plan.
 - `brief`: [references/brief.md](references/brief.md). Write a campaign brief, send it to the Humology team, and revise it until the team validates it.
-- `campaign-presentation`: [references/campaign-presentation.md](references/campaign-presentation.md). Show a campaign or a list of campaigns, with the status, the lines, the requests and the actions open now.
+- `campaign-presentation`: [references/campaign-presentation.md](references/campaign-presentation.md). Show a campaign or a list of campaigns, with the status, the lines, the requests, the actions open now and the delivery report.
 - `question-presentation`: [references/question-presentation.md](references/question-presentation.md). Show the team's questions and problems about a campaign or a request, and send the user's answers.
 - `change`: [references/change.md](references/change.md). Change, pause, resume or cancel a campaign, add a creative after the approval, or send the team a request.
 - `update-and-refresh`: [references/update-and-refresh.md](references/update-and-refresh.md). Give the user the steps to refresh the HumologyOS tools and to update the HumologyOS plugin, on Claude or ChatGPT.

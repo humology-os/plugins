@@ -36,6 +36,7 @@ Each call takes an idempotency key. A retry of the same send uses the same key.
 
 Each request gets a `req_` ID and starts as `received`. Read it with `get_request`, and read what changed across campaigns with `list_events`.
 
+- While a request waits for the team, say when the team should act: its `expectedBy`, in plain words and in the user's time zone. It is null while the request waits for the user, and once it ends.
 - A pause, a resume or a cancel goes to `applied` after Humology acts. Before the approval, the campaign shows `cancelling` until the team acknowledges the cancel. After it, the campaign shows `cancelling` until the last line stops.
 - After the team validates a change request, it goes to `awaiting_approval` with the contract number of the revised IO. `approve_request` commits the change. Ask the user first. Only a person whose credential has the scope `campaigns:approve` can approve. The change then goes to `applied`, and the revised IO becomes the current IO. Delivery runs on the current IO until then.
 - A change request can also end in one of three ways. It is `refused` with a reason. It is `ended` because the campaign ended first. It is `expired` because nobody approved it.

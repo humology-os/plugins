@@ -2,7 +2,7 @@
 name: brief
 description: Write a campaign brief with the user, send it to the Humology team through HumologyOS, and revise it until the team validates it. Use it when the user wants to book a campaign or turn a plan into a brief. Use it also to send a brief again after a problem or a question from the team.
 ---
-This topic uses: `add_creatives`, `answer_question`, `approve_campaign`, `create_brief`, `create_campaign`, `get_campaign`.
+This topic uses: `accept_proposal`, `add_creatives`, `answer_question`, `approve_campaign`, `create_brief`, `create_campaign`, `get_campaign`, `request_change`.
 
 
 # Send and revise a brief
@@ -30,7 +30,7 @@ Call `create_campaign` with an idempotency key. A retry of the same send uses th
 
 ## 3. Show the filled values
 
-The result has the `cmp_` ID, the status `being_validated` and the brief version with its `filledPaths`. Right after the send, show the user each filled path with its value. For example, `/timeZone` is Asia/Hong_Kong, and `/lines/0/gender` is all. When a value is wrong, send a revised brief.
+The result has the `cmp_` ID, the status `being_validated` and the brief version with its `filledPaths`. Right after the send, show the user each filled path with its value. For example, `/timeZone` is Asia/Singapore, and `/lines/0/gender` is all. When a value is wrong, send a revised brief.
 
 ## 4. Revise until validated
 
@@ -38,8 +38,8 @@ Read the campaign with `get_campaign`, and use only a tool in its `nextActions`.
 
 | Status | What it means | What you do |
 |---|---|---|
-| `being_validated` | The team validates the brief. | Wait. The user can still revise it. |
-| `needs_changes` | The team reported a problem in words. It does not say what to change. | Show the problem. The user decides: answer with `answer_question`, revise with `create_brief`, or cancel. |
+| `being_validated` | The team validates the brief. | Say when the team should reply: `expectedBy`, in plain words and in the user's time zone. The user can still revise it. |
+| `needs_changes` | The team reported a problem in words. It may also propose lines with new dates, budgets or KPI values in `proposal`. | Show the problem and the proposal (the question-presentation skill). The user decides: accept the proposal as is with `accept_proposal`, answer with `answer_question`, revise with `create_brief`, or cancel. |
 | `needs_info` | The team asked a question. | Answer with `answer_question` (the question-presentation skill). |
 | `awaiting_approval` | The team validated the brief with a contract number. | Show the contract number. Approve only after the user says yes (below). |
 | `rejected` | The team refused the campaign. It is final. | Show `rejectionReason`. A new campaign needs a new brief. |
@@ -49,6 +49,7 @@ To revise, call `create_brief` with the whole brief again, every campaign field 
 ## 5. Creatives and approval
 
 - Until the approval, add a creative to a line with `add_creatives`, one creative for one `lin_` ID in each call. After the approval, a new creative is a change request (the change skill).
+- The Humology team checks each creative, then loads it on the platform for the platform review. Each creative in `get_campaign` shows `status`: `being_checked`, `passed`, `in_platform_review`, `approved`, or `needs_changes` with `reasons` from the team or the platform. A line goes live only with an `approved` creative. For a creative that needs changes, show the user the reasons, and ask for a new creative for the same line. Send it with `add_creatives` before the approval, or with `request_change` after it.
 - `approve_campaign` commits the spend. Ask the user first. Only a person whose credential has the scope `campaigns:approve` can approve. A campaign that nobody approves within 7 working days goes to `expired`.
 
 ## Reaching the Humology team
