@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "humologyos",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Work in HumologyOS with your AI agent: read Humology Intelligence, send a campaign brief, follow a campaign and change it.",
   "author": {
     "name": "Humology",
@@ -14,7 +14,7 @@
       "interface": {
         "displayName": "HumologyOS",
         "shortDescription": "Book and follow Humology ad campaigns",
-        "longDescription": "Work in HumologyOS with your AI agent: read Humology Intelligence, write and send a campaign brief, show a campaign, answer the Humology team's questions, and change, pause, resume or cancel a campaign.",
+        "longDescription": "Work in HumologyOS with your AI agent: read Humology Intelligence, check whether Humology can deliver a brief or a change, write and send a campaign brief, show a campaign, answer the Humology team's questions, and change, pause, resume or cancel a campaign.",
         "developerName": "Humology",
         "category": "Productivity",
         "websiteURL": "https://humology.co",

@@ -2,7 +2,7 @@
 name: question-presentation
 description: Show the questions and the problems that the Humology team sent about a HumologyOS campaign or request, and send the user's answers. If a campaign or a request shows needs_info or needs_changes, use this skill. Use it also after an email about a question from the team.
 ---
-This topic uses: `accept_proposal`, `answer_question` (`answer`), `cancel_campaign`, `create_brief`, `create_campaign`, `get_campaign`.
+This topic uses: `accept_proposal`, `answer_question` (`answer`), `cancel_campaign`, `create_brief`, `create_support_request`, `get_campaign`.
 
 
 # Show the team's questions and answer them
@@ -13,6 +13,8 @@ Call `get_campaign`. The campaign lists its own `questions`, and each request in
 
 - `question`: the team needs to know something. The campaign or the request shows `needs_info`.
 - `problem`: the team reports what in the brief is not possible or has a problem. The campaign shows `needs_changes`. The team may also propose lines: the campaign then shows a `proposal`.
+
+A question on a feasibility check (an `fsc_` ID) is not in the campaign. Follow the feasibility-check topic for it.
 
 ## Show each open one
 
@@ -45,10 +47,9 @@ An answer closes a question. Show the `answer`. A question can also close with n
 
 ## Reaching the Humology team
 
-- No campaign yet: send a brief with `create_campaign` (the brief skill).
-- A campaign exists: `teamChannel` in the result of `get_campaign` names the one tool that sends your words to the team now, or none. Use only that tool.
-- The team asked you something: answer each item of `openQuestions` with its `answerWith` tool, which is `answer_question`.
-- `nextActions` lists every action that you can take now. It is not a channel for your words to the team.
-- The data is not in HumologyOS: say so, and suggest no question.
+- The team asked something: answer each item of `openQuestions` with its `answerWith` tool, which is `answer_question`.
+- Words about a brief whose validation has not ended: send a revised brief with `create_brief`.
+- Anything else, at any time, with or without a campaign: `create_support_request` (the support skill), for example for a tag problem, a delivery discrepancy, access or feedback.
+- `teamChannel` in the result of `get_campaign` names the tool for words about that campaign now.
 
-Never end an answer with "Ask the Humology team ..." unless one of these tools can send it now.
+Never end an answer with "Ask the Humology team ...". Offer to send the message with one of these tools.
