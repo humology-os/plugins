@@ -24,7 +24,7 @@ Each topic starts with the line "This topic uses:", then the HumologyOS tools of
 
 ## When your copy of this skill is old
 
-Skill digest: `228d952e586294a8`
+Skill digest: `20fa0af090aa2ef7`
 
 Call `whoami` once at the start of a session. If its `skillDigest` differs from the digest above, your copy of this skill is older than HumologyOS. Then read each topic with `get_guide` and follow what it returns, not your copy. Tell the user once that the HumologyOS plugin is out of date, and give the steps of the topic `update-and-refresh`. Do not stop the task.
 
@@ -32,7 +32,7 @@ Call `whoami` once at the start of a session. If its `skillDigest` differs from 
 
 Read one topic for each task. When a task moves to the next stage, for example from Intelligence to the brief, read the next topic.
 
-- `intelligence`: [references/intelligence.md](references/intelligence.md). Read audience segments, maximum reach, CPM ranges and performance benchmarks as inputs for the user's own plan.
+- `intelligence`: [references/intelligence.md](references/intelligence.md). Read audience segments, maximum reach, CPM ranges, performance benchmarks and the top apps of a market as inputs for the user's own plan.
 - `brief`: [references/brief.md](references/brief.md). Write a campaign brief, send it to the Humology team, and revise it until the team validates it.
 - `feasibility-check`: [references/feasibility-check.md](references/feasibility-check.md). Ask the team whether it can deliver a brief before the user books it, or a change before the user requests it, and show the result.
 - `campaign-presentation`: [references/campaign-presentation.md](references/campaign-presentation.md). Show a campaign or a list of campaigns, with the status, the lines, the requests, the actions open now and the delivery report.

@@ -1,6 +1,6 @@
 ---
 name: intelligence
-description: Read Humology Intelligence in HumologyOS (audience segments, maximum reach, CPM ranges and performance benchmarks) as inputs for the user's own plan. Use it when the user plans a campaign or asks whom to target. Use it also for questions on reach, CPM, viewability, VCR or CTR.
+description: Read Humology Intelligence in HumologyOS (audience segments, maximum reach, CPM ranges, performance benchmarks and top apps) as inputs for the user's own plan. Use it when the user plans a campaign or asks whom to target. Use it also for questions on reach, CPM, viewability, VCR or CTR, and on the top apps or games of a market.
 ---
 This topic uses: `create_support_request`, `get_intelligence_catalog`, `list_reports` (`after`), `read_intelligence` (`dataset`, `id`, `params`).
 
@@ -20,6 +20,8 @@ Intelligence is Humology's data for the user's own planning. It gives inputs, ne
 | The maximum reach of one segment, country, device, creative format, age group and gender | `reach` |
 | The low and high CPM to plan with for one country and ad unit | `cpm_benchmarks` |
 | The typical viewability, VCR and CTR for one country, ad unit, creative format and creative duration | `performance_benchmarks` |
+| The top games of one country, overall or in one category | `top_apps` |
+| The categories of `top_apps` for an audience | `top_app_audiences` |
 
 3. Call `read_intelligence` with the `dataset` and its `params`, by the names that the catalog gives. To read one item of a list dataset, such as the persona card of a segment, give its `id` and no `params`.
 4. When a result has a next page, pass its `next` as the param `after` to read on.
@@ -32,6 +34,8 @@ Intelligence is Humology's data for the user's own planning. It gives inputs, ne
 - `reach` is the maximum reach: the most people that Humology can reach, not the reach that a campaign will deliver. Call it "maximum reach".
 - Never add up the reach of segments, because one person can be in several.
 - When the user asks for a segment, market or channel that Intelligence does not list, say that Humology does not offer it, and name the closest options from the catalog. The catalog lists the markets, `segments` holds the segments, and `cpm_benchmarks` holds the ad units. `no_data` is missing data, not a missing offer.
+- For the top apps of an audience, search `top_app_audiences`, then read `top_apps` for each category it gives, or `Top games overall` when the audience is not there.
+- Show top apps in the order of the result, with the MAU range and the pull date. They are for everyone in the country, never for one age, gender or language.
 - Never say that something is "not the core of Humology".
 - Call the numbers planning inputs, and say that Humology's validation of the brief is the final check.
 - The CPM range is the only source of a CPM in a plan. Show its low and its high. Never invent a CPM, a discount or a price. A CPM range is not a quote. The IO of a validated brief carries the booking.
@@ -51,7 +55,7 @@ Intelligence is Humology's data for the user's own planning. It gives inputs, ne
 
 ## What Intelligence does not have
 
-Intelligence has no avails, no forecast and no plan, and no data about other companies. When the user asks for one of these, say that HumologyOS does not have it. Do not invent a number.
+Intelligence has no avails, no forecast and no plan, and no data about the campaigns of other companies. When the user asks for one of these, say that HumologyOS does not have it. Do not invent a number.
 
 The delivery numbers of a campaign are not in Intelligence: `list_reports` returns them. Follow the topic `campaign-presentation` to show them.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Changed the topic `intelligence`.
+- Changed the key rules.
+
 ## 1.1.0
 
 - Added the topic `feasibility-check`.
