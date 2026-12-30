@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.2
+
+- Changed the topic `campaign-presentation`.
+- Changed the topic `change`.
+- Changed the topic `intelligence`.
+- Changed the topic `question-presentation`.
+
 ## 1.1.1
 
 - Changed the topic `intelligence`.

@@ -24,7 +24,7 @@ Each topic starts with the line "This topic uses:", then the HumologyOS tools of
 
 ## When your copy of this skill is old
 
-Skill digest: `20fa0af090aa2ef7`
+Skill digest: `b17f80e109c67759`
 
 Call `whoami` once at the start of a session. If its `skillDigest` differs from the digest above, your copy of this skill is older than HumologyOS. Then read each topic with `get_guide` and follow what it returns, not your copy. Tell the user once that the HumologyOS plugin is out of date, and give the steps of the topic `update-and-refresh`. Do not stop the task.
 

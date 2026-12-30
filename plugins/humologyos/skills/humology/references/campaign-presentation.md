@@ -17,11 +17,11 @@ This topic uses: `approve_campaign`, `create_brief`, `create_support_request` (`
 ## Show, in this order
 
 1. **Header**: the name, the `cmp_` ID, the client campaign ID, the status, the start date, the end date and the campaign time zone. If the campaign has a contract number or a current IO, show it.
-2. **What the campaign waits for**: say the status in words from the table below. Give each `expectedBy` in plain words.
-3. **Lines**: one row for each line, with its `lin_` ID, country, dates, net budget, KPI, line status, `expectedBy` and number of creatives. A line with `lateCreative` true got a late creative: say that it can go live after its start date.
-4. **Questions and problems**: each open one, as the question-presentation skill says. If one is open, show it before anything else.
+2. **What the campaign waits for**: say the status in words from the table below. Then say who acts next, from `waitingOn`: `customer` is the user, `humology` the team, null nobody. It is not a status. Give each `expectedBy` in plain words.
+3. **Lines**: one row for each line, with its `lin_` ID, country, dates, net budget, KPI, line status, `waitingOn`, `expectedBy` and number of creatives. For `pauses`, say who paused the line and why. A line with `lateCreative` true can go live after its start date: say so.
+4. **Questions and problems**: each item of `openQuestions`, as the question-presentation skill says. Show one with `answerRequired` true first. One with false stops no delivery.
 5. **Requests**: the type, the status, and the reply or the reason of each.
-6. **What you can do now**: the actions in `nextActions`, in plain words, for example "approve the campaign" for `approve_campaign`. Offer only these. When the list is empty, say that the campaign waits for Humology or for its dates.
+6. **What you can do now**: the actions in `nextActions`, in plain words, for example "approve the campaign" for `approve_campaign`. Offer only these. When the list is empty, say so.
 
 | Status | In words |
 |---|---|
@@ -40,10 +40,10 @@ Show a status that you do not know as it is.
 
 ## Rules
 
-- Show only numbers from HumologyOS results, as the results give them, and name HumologyOS as their source. Never add data from a web search, your own knowledge or any other source. When the user asks for such data, refuse, and say that you use only HumologyOS data here.
+- Show only numbers from HumologyOS results, as given, and name HumologyOS as their source. Never add data from a web search, your own knowledge or any other source. When the user asks for such data, refuse, and say so.
 - Show money as its amount and its currency. Do not round it, and do not convert it.
 - Show every date in the campaign time zone.
-- Show the brief fields of the latest brief version. Mark each value that HumologyOS filled with its default: the brief version lists them in `filledPaths`.
+- Show the brief fields of the latest brief version. Mark each value that HumologyOS filled: `filledPaths` lists them.
 - Do not show or guess a missing field.
 - In test mode, the campaign also lists `testHelpers`. These do the work of the Humology team in a sandbox. Show them only to a developer.
 

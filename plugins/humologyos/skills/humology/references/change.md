@@ -20,8 +20,8 @@ Call `get_campaign`. Use only a tool that its `nextActions` lists, with the `req
 | A different field, line, budget or date, before the approval | `create_brief` | While the campaign shows `being_validated`, `needs_changes` or `needs_info`. Send the whole brief again. |
 | A different field, line, budget or date, after the approval | `request_change` | A note in words, and each field to change with its new value. A field that you leave out keeps its value. Only one change is open at a time. |
 | A new creative | `add_creatives` | Until the approval. After it, send the creative with `request_change`. |
-| A pause | `pause_campaign` | The campaign shows `running`. |
-| A resume | `resume_campaign` | The campaign shows `paused`. |
+| A pause | `pause_campaign` | While `nextActions` lists it. |
+| A resume | `resume_campaign` | While `nextActions` lists it. It ends only the pause of the user. |
 | A cancel | `cancel_campaign` | Any time before the campaign ends, with the reason. It cannot be undone. Cancel only to stop the campaign. To change it, use `create_brief`, `request_change` or `add_creatives`, never a cancel and a new campaign. |
 | An optimization of a running campaign | `create_optimization` | A note on what to optimize, for example from a report. |
 | To ask or report anything else | `create_support_request` | Any time, also before the approval and after the end. Follow the support skill. |
@@ -44,6 +44,13 @@ Each request gets a `req_` ID and starts as `received`. Read it with `get_reques
 - A change request can also end in one of three ways. It is `refused` with a reason. It is `ended` because the campaign ended first. It is `expired` because nobody approved it.
 - An optimization request goes to `done` with the reply of the team and its outcome, `optimized` or `feedback`.
 - A request shows `needs_info` while the team waits for an answer. Answer with `answer_question` and the campaign ID (the question-presentation skill).
+
+## A pause by Humology
+
+The Humology team can pause a line when there is a problem. The `pauses` of the line then hold an item with `by` as `humology` and the reason. Tell the user that Humology paused the line, and why. It is not a request.
+
+- Only Humology ends its pause. While only Humology holds the lines, `resume_campaign` is refused: do not retry it. To ask about the pause, offer `create_support_request`.
+- When both sides hold a line, it runs again only after both resumed. After the user resumes, say that Humology still holds the line.
 
 ## Reaching the Humology team
 
